@@ -20,7 +20,7 @@ import {
   initialAdvertisements,
   initialSiteSettings,
   initialMedia,
-} from '../src/data/mockData';
+} from '../src/data/defaults';
 
 export interface AdminCredentialRecord {
   id: string;

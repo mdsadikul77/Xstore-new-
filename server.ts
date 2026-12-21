@@ -59,15 +59,23 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const firebaseConfigPath = path.resolve(__dirname, 'firebase-applet-config.json');
-const firebaseConfig = JSON.parse(fs.readFileSync(firebaseConfigPath, 'utf-8')) as {
-  projectId: string;
-  firestoreDatabaseId?: string;
-};
-
-const adminApp = getApps().length
-  ? getApp()
-  : initializeAdminApp({ projectId: firebaseConfig.projectId });
-const adminAuth = getAdminAuth(adminApp);
+let adminAuth: ReturnType<typeof getAdminAuth> | null = null;
+if (fs.existsSync(firebaseConfigPath)) {
+  try {
+    const firebaseConfig = JSON.parse(fs.readFileSync(firebaseConfigPath, 'utf-8')) as {
+      projectId: string;
+      firestoreDatabaseId?: string;
+    };
+    if (firebaseConfig.projectId) {
+      const adminApp = getApps().length
+        ? getApp()
+        : initializeAdminApp({ projectId: firebaseConfig.projectId });
+      adminAuth = getAdminAuth(adminApp);
+    }
+  } catch (err) {
+    console.warn('Firebase Admin config unavailable, continuing with owner password auth:', err);
+  }
+}
 
 const AUTHORIZED_ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'wwwjakirtj@gmail.com').trim().toLowerCase();
 const ENV_ADMIN_USERNAME = (process.env.ADMIN_USERNAME || '').trim().toLowerCase();
@@ -198,7 +206,11 @@ async function requireSuperAdmin(req: AuthenticatedRequest, res: Response, next:
       return;
     }
 
-    // 2. Fallback: Verify Firebase ID Token (when authenticated with verified owner email)
+    // 2. Fallback: Verify Firebase ID Token (when configured and authenticated with verified owner email)
+    if (!adminAuth) {
+      res.status(401).json({ error: 'Invalid or expired session' });
+      return;
+    }
     const decoded = await adminAuth.verifyIdToken(token);
     const email = (decoded.email || '').toLowerCase();
     if (!decoded.email_verified || email !== AUTHORIZED_ADMIN_EMAIL) {
@@ -1276,6 +1288,10 @@ async function startServer() {
     res.type('application/xml').send(xml);
   });
 
+  app.get('/api/health', (_req: Request, res: Response) => {
+    res.json({ status: 'ok' });
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
@@ -1291,7 +1307,7 @@ async function startServer() {
     });
   }
 
-  const PORT = 3000;
+  const PORT = Number(process.env.PORT) || 3000;
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`X-STORE server running on http://0.0.0.0:${PORT}`);
   });

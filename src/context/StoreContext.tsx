@@ -47,7 +47,7 @@ import {
   initialTrafficSources,
   initialSiteSettings,
   initialMedia,
-} from '../data/mockData';
+} from '../data/defaults';
 
 export type PublicRoutePage =
   | 'home'

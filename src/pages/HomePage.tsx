@@ -15,7 +15,7 @@ import {
 import { Footer } from '../components/Footer';
 import { SmartImage } from '../components/MediaFallback';
 import { AdPlacement } from '../components/AdPlacement';
-import { HERO_SMARTPHONE_IMAGE } from '../data/mockData';
+import { HERO_SMARTPHONE_IMAGE } from '../data/defaults';
 import { isSafeExternalUrl } from '../lib/firebase';
 
 export const HomePage: React.FC = () => {
