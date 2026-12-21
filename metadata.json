@@ -1,0 +1,6 @@
+{
+  "name": "X-STORE - The Ultimate Personal Digital Marketplace",
+  "description": "A premium personal digital marketplace for apps, web tools, and software.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

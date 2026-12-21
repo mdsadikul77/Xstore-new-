@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized Super Admin account record",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "createdAt"]
+    },
+    "AppItem": {
+      "title": "AppItem",
+      "description": "Android application published on X-STORE",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "shortDescription": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "fullDescription": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "icon": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "version": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "fileSize": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "minAndroid": { "type": "string", "maxLength": 60 },
+        "compatibility": { "type": "string", "maxLength": 120 },
+        "releaseDate": { "type": "string", "maxLength": 40 },
+        "lastUpdated": { "type": "string", "maxLength": 40 },
+        "developer": { "type": "string", "maxLength": 120 },
+        "apkUrl": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "downloadType": { "type": "string", "enum": ["direct_upload", "google_drive", "external_url"] },
+        "screenshots": { "type": "array" },
+        "changelog": { "type": "array" },
+        "permissions": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Published", "Draft"] },
+        "downloadsCount": { "type": "number" },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" }
+      },
+      "required": ["id", "name", "shortDescription", "fullDescription", "category", "version", "fileSize", "apkUrl", "downloadType", "featured", "status", "downloadsCount"]
+    },
+    "AppVersion": {
+      "title": "AppVersion",
+      "description": "Historical release entry for an app",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "appId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "version": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "changelog": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "apkUrl": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "fileSize": { "type": "string", "maxLength": 40 },
+        "releasedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "appId", "version", "changelog", "apkUrl", "releasedAt"]
+    },
+    "WebsiteItem": {
+      "title": "WebsiteItem",
+      "description": "Web application or digital tool published on X-STORE",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "shortDescription": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "fullDescription": { "type": "string", "minLength": 1, "maxLength": 5000 },
+        "logo": { "type": "string", "maxLength": 4000 },
+        "previewImage": { "type": "string", "maxLength": 4000 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "liveUrl": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "technologies": { "type": "array" },
+        "screenshots": { "type": "array" },
+        "features": { "type": "array" },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["Published", "Draft"] },
+        "visitsCount": { "type": "number" },
+        "publishedDate": { "type": "string", "maxLength": 40 },
+        "updatedDate": { "type": "string", "maxLength": 40 },
+        "seoTitle": { "type": "string", "maxLength": 160 },
+        "seoDescription": { "type": "string", "maxLength": 320 }
+      },
+      "required": ["id", "name", "shortDescription", "fullDescription", "category", "liveUrl", "featured", "status", "visitsCount"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Marketplace category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "description": { "type": "string", "maxLength": 300 },
+        "icon": { "type": "string", "maxLength": 60 },
+        "active": { "type": "boolean" },
+        "order": { "type": "number" }
+      },
+      "required": ["id", "name", "slug", "active", "order"]
+    },
+    "Advertisement": {
+      "title": "Advertisement",
+      "description": "Controlled store placement advertisement",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "placement": { "type": "string", "enum": ["homepage", "apps_page", "websites_page", "app_detail", "website_detail", "sidebar", "footer"] },
+        "enabled": { "type": "boolean" },
+        "bannerImage": { "type": "string", "maxLength": 4000 },
+        "destinationUrl": { "type": "string", "maxLength": 4000 },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "priority": { "type": "number" }
+      },
+      "required": ["id", "title", "placement", "enabled", "destinationUrl", "priority"]
+    },
+    "DownloadEvent": {
+      "title": "DownloadEvent",
+      "description": "Verified download or website visit telemetry event",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "itemType": { "type": "string", "enum": ["app", "website"] },
+        "timestamp": { "type": "string", "maxLength": 60 },
+        "version": { "type": "string", "maxLength": 40 },
+        "source": { "type": "string", "maxLength": 60 }
+      },
+      "required": ["id", "itemId", "itemName", "itemType", "timestamp", "source"]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Admin media library item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "url": { "type": "string", "minLength": 1, "maxLength": 4000 },
+        "type": { "type": "string", "enum": ["image", "apk", "document"] },
+        "size": { "type": "string", "maxLength": 40 },
+        "uploadedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "name", "url", "type", "size", "uploadedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Global store configuration",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "logoUrl": { "type": "string", "maxLength": 4000 },
+        "faviconUrl": { "type": "string", "maxLength": 4000 },
+        "contactEmail": { "type": "string", "maxLength": 200 },
+        "maintenanceMode": { "type": "boolean" },
+        "maintenanceMessage": { "type": "string", "maxLength": 500 },
+        "announcementText": { "type": "string", "maxLength": 300 },
+        "announcementActive": { "type": "boolean" },
+        "socialLinks": { "type": "object" },
+        "seoDefaults": { "type": "object" }
+      },
+      "required": ["storeName", "tagline", "maintenanceMode", "announcementActive"]
+    },
+    "AdminActivityLog": {
+      "title": "AdminActivityLog",
+      "description": "Audit log for administrative actions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "targetName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "timestamp": { "type": "string", "maxLength": 60 },
+        "adminEmail": { "type": "string", "maxLength": 200 }
+      },
+      "required": ["id", "action", "targetName", "timestamp", "adminEmail"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Visitor contact form message",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 200 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 2000 },
+        "createdAt": { "type": "string", "maxLength": 60 },
+        "read": { "type": "boolean" }
+      },
+      "required": ["id", "name", "email", "message", "createdAt", "read"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized Super Admin records"
+    },
+    "/apps/{appId}": {
+      "schema": { "$ref": "#/entities/AppItem" },
+      "description": "Published and draft Android applications"
+    },
+    "/app_versions/{versionId}": {
+      "schema": { "$ref": "#/entities/AppVersion" },
+      "description": "Historical APK versions and release notes"
+    },
+    "/websites/{websiteId}": {
+      "schema": { "$ref": "#/entities/WebsiteItem" },
+      "description": "Published and draft web projects"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Marketplace categories"
+    },
+    "/advertisements/{adId}": {
+      "schema": { "$ref": "#/entities/Advertisement" },
+      "description": "Managed advertisement placements"
+    },
+    "/download_events/{eventId}": {
+      "schema": { "$ref": "#/entities/DownloadEvent" },
+      "description": "Download and website visit telemetry"
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Admin media library"
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Storefront configuration"
+    },
+    "/activity_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminActivityLog" },
+      "description": "Admin audit trail"
+    },
+    "/contact_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Visitor messages to owner"
+    }
+  }
+}
